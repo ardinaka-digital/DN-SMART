@@ -4,31 +4,46 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070D19" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DN Smart" />
   <meta name="description" content="DN Smart — Digital Notaris Smart. Sistem Manajemen Operasional Kantor Notaris & PPAT oleh Ardinaka.Digital." />
   <title>DN Smart — Digital Notaris Smart | Ardinaka.Digital</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="preconnect" href="https://script.google.com" crossorigin />
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html, body {
       width: 100%;
-      height: 100%;
+      height: 100vh;
       height: 100dvh;
       overflow: hidden;
+      overscroll-behavior: none;
       background-color: #070D19;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       color: #f8fafc;
+      -webkit-text-size-adjust: 100%;
     }
 
     #app-frame {
       position: fixed;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       width: 100%;
-      height: 100%;
+      height: 100vh;
       height: 100dvh;
       border: 0;
       background-color: #070D19;
@@ -52,6 +67,7 @@
         radial-gradient(ellipse at 80% 80%, rgba(30, 58, 138, 0.22) 0%, transparent 55%);
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
+
     #loader-overlay.is-hidden {
       opacity: 0;
       visibility: hidden;
@@ -66,6 +82,7 @@
       align-items: center;
       justify-content: center;
     }
+
     .spinner-ring {
       position: absolute;
       inset: 0;
@@ -74,6 +91,7 @@
       border-top-color: #F5D061;
       animation: spin 1s linear infinite;
     }
+
     .spinner-dot {
       width: 34px;
       height: 34px;
@@ -97,6 +115,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
     .brand-sub {
       font-size: 11px;
       font-weight: 700;
@@ -105,19 +124,25 @@
       text-transform: uppercase;
       margin-top: -10px;
     }
+
     .status-text {
       font-size: 12px;
       color: #94a3b8;
+      max-width: 380px;
+      line-height: 1.5;
     }
 
     #fallback-actions {
       display: none;
-      margin-top: 8px;
+      margin-top: 6px;
       gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
     }
-    #fallback-actions.is-visible { display: flex; }
+
+    #fallback-actions.is-visible {
+      display: flex;
+    }
 
     .btn {
       padding: 10px 16px;
@@ -129,27 +154,88 @@
       border: 1px solid rgba(212, 175, 55, 0.35);
       transition: transform 0.15s ease, filter 0.15s ease;
     }
-    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
     .btn-gold {
       background: linear-gradient(135deg, #F5D061 0%, #D4AF37 55%, #B48811 100%);
       color: #070D19;
       border-color: transparent;
     }
+
     .btn-ghost {
-      background: rgba(14, 23, 42, 0.9);
+      background: rgba(14, 23, 42, 0.92);
       color: #F5D061;
+    }
+
+    /* Bar bantuan kecil jika iframe terblokir AdBlock / Safari / WebView */
+    #quick-escape {
+      position: fixed;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      z-index: 40;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      background: rgba(7, 13, 25, 0.86);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 11px;
+      font-weight: 600;
+      color: #e2e8f0;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      max-width: calc(100vw - 24px);
+      white-space: nowrap;
+    }
+
+    #quick-escape.is-visible {
+      display: inline-flex;
+    }
+
+    #quick-escape .qe-msg {
+      color: #94a3b8;
+    }
+
+    #quick-escape a,
+    #quick-escape button {
+      background: none;
+      border: 0;
+      color: #F5D061;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 2px 4px;
+      font-family: inherit;
+    }
+
+    #quick-escape .qe-close {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1;
+      padding-left: 6px;
+      border-left: 1px solid rgba(148, 163, 184, 0.25);
     }
 
     .footer-credit {
       position: fixed;
-      bottom: 18px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
       left: 0;
       right: 0;
       text-align: center;
       font-size: 11px;
       color: #64748b;
     }
-    .footer-credit strong { color: #D4AF37; }
+
+    .footer-credit strong {
+      color: #D4AF37;
+    }
 
     @keyframes spin {
       to { transform: rotate(360deg); }
@@ -157,8 +243,8 @@
   </style>
 </head>
 <body>
-  <div id="loader-overlay">
-    <div class="spinner-wrap">
+  <div id="loader-overlay" role="status" aria-live="polite">
+    <div class="spinner-wrap" aria-hidden="true">
       <div class="spinner-ring"></div>
       <div class="spinner-dot">DN</div>
     </div>
@@ -167,7 +253,7 @@
     <div class="status-text" id="status-text">Menghubungkan ke ruang kerja...</div>
     <div id="fallback-actions">
       <button type="button" class="btn btn-ghost" onclick="reloadApp()">Muat Ulang</button>
-      <a class="btn btn-gold" id="direct-link" href="https://script.google.com/macros/s/AKfycbwLKWsBAIzqq1EhAxWL90sfUCbvGSKVNXfk-wuNmWuWJwSMuJZXQI03ynIQZ0tCJgOB/exec" target="_top" rel="noopener">Buka Langsung</a>
+      <a class="btn btn-gold" id="direct-link" href="https://script.google.com/macros/s/AKfycbwLKWsBAIzqq1EhAxWL90sfUCbvGSKVNXfk-wuNmWuWJwSMuJZXQI03ynIQZ0tCJgOB/exec" target="_top" rel="noopener">Buka Tanpa Frame</a>
     </div>
     <div class="footer-credit">Developed by <strong>Ardinaka.Digital</strong></div>
   </div>
@@ -177,9 +263,16 @@
     src="https://script.google.com/macros/s/AKfycbwLKWsBAIzqq1EhAxWL90sfUCbvGSKVNXfk-wuNmWuWJwSMuJZXQI03ynIQZ0tCJgOB/exec"
     title="DN Smart — Digital Notaris Smart"
     allow="clipboard-read; clipboard-write; camera; microphone; geolocation; autoplay; fullscreen"
-    allowfullscreen
-    referrerpolicy="no-referrer-when-downgrade"
+    referrerpolicy="strict-origin-when-cross-origin"
+    loading="eager"
   ></iframe>
+
+  <div id="quick-escape" aria-label="Bantuan akses aplikasi">
+    <span class="qe-msg" id="qe-msg">Tampilan blank?</span>
+    <button type="button" onclick="reloadApp()">Muat Ulang</button>
+    <a id="qe-direct-link" href="https://script.google.com/macros/s/AKfycbwLKWsBAIzqq1EhAxWL90sfUCbvGSKVNXfk-wuNmWuWJwSMuJZXQI03ynIQZ0tCJgOB/exec" target="_top" rel="noopener">Buka Langsung</a>
+    <button type="button" class="qe-close" title="Tutup" onclick="dismissQuickEscape()">&times;</button>
+  </div>
 
   <script>
     (function () {
@@ -188,29 +281,121 @@
       var overlay = document.getElementById("loader-overlay");
       var statusText = document.getElementById("status-text");
       var fallbackActions = document.getElementById("fallback-actions");
+      var quickEscape = document.getElementById("quick-escape");
+      var qeMsg = document.getElementById("qe-msg");
+      var directLink = document.getElementById("direct-link");
+      var qeDirectLink = document.getElementById("qe-direct-link");
+
       var loaded = false;
+      var escapeDismissed = false;
+      var fallbackTimer = null;
+
+      // Teruskan query string & hash bila ada
+      function buildTargetUrl(withCacheBust) {
+        var qs = window.location.search || "";
+        var hash = window.location.hash || "";
+        var url = APP_URL + qs;
+        if (withCacheBust) {
+          url += (url.indexOf("?") > -1 ? "&" : "?") + "_r=" + Date.now();
+        }
+        return url + hash;
+      }
+
+      // Deteksi browser bawaan aplikasi (WA/IG/FB/Line) yang sering membatasi iframe & download
+      function isInAppBrowser() {
+        var ua = navigator.userAgent || "";
+        return /FBAN|FBAV|Instagram|Line\/|MicroMessenger|WhatsApp|WebView/i.test(ua);
+      }
+
+      var baseUrl = buildTargetUrl(false);
+      if (directLink) directLink.href = baseUrl;
+      if (qeDirectLink) qeDirectLink.href = baseUrl;
+      if (window.location.search || window.location.hash) {
+        frame.src = baseUrl;
+      }
+
+      function showLoader(msg) {
+        if (msg) statusText.textContent = msg;
+        overlay.classList.remove("is-hidden");
+        quickEscape.classList.remove("is-visible");
+      }
+
+      function hideLoader() {
+        overlay.classList.add("is-hidden");
+        if (!escapeDismissed) {
+          var delay = isInAppBrowser() ? 300 : 1200;
+          setTimeout(function () {
+            if (!escapeDismissed) {
+              if (isInAppBrowser()) {
+                qeMsg.textContent = "Browser aplikasi:";
+              } else {
+                qeMsg.textContent = "Tampilan blank?";
+              }
+              quickEscape.classList.add("is-visible");
+            }
+          }, delay);
+        }
+      }
+
+      function startFallbackTimer() {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = setTimeout(function () {
+          if (!loaded) {
+            statusText.textContent = "Koneksi lambat atau diblokir browser/ekstensi (mis. AdBlock). Klik Muat Ulang atau Buka Tanpa Frame.";
+            fallbackActions.classList.add("is-visible");
+          }
+        }, 7000);
+      }
 
       frame.addEventListener("load", function () {
         loaded = true;
-        setTimeout(function () {
-          overlay.classList.add("is-hidden");
-        }, 250);
+        clearTimeout(fallbackTimer);
+        setTimeout(hideLoader, 350);
       });
 
-      setTimeout(function () {
-        if (!loaded) {
-          statusText.textContent = "Koneksi agak lambat. Anda bisa memuat ulang atau buka langsung.";
-          fallbackActions.classList.add("is-visible");
+      // Handshake opsional jika nanti Index.html Apps Script mengirim DN_SMART_READY
+      window.addEventListener("message", function (event) {
+        if (!event || !event.data) return;
+        if (event.data.type === "DN_SMART_READY") {
+          loaded = true;
+          escapeDismissed = true;
+          clearTimeout(fallbackTimer);
+          overlay.classList.add("is-hidden");
+          quickEscape.classList.remove("is-visible");
         }
-      }, 8000);
+      });
+
+      // Pantau status koneksi internet
+      window.addEventListener("offline", function () {
+        statusText.textContent = "Koneksi internet terputus. Menunggu jaringan kembali...";
+        fallbackActions.classList.add("is-visible");
+        showLoader();
+      });
+
+      window.addEventListener("online", function () {
+        window.reloadApp();
+      });
 
       window.reloadApp = function () {
         loaded = false;
+        escapeDismissed = false;
         fallbackActions.classList.remove("is-visible");
-        statusText.textContent = "Memuat ulang ruang kerja...";
-        overlay.classList.remove("is-hidden");
-        frame.src = APP_URL;
+        showLoader("Memuat ulang ruang kerja...");
+        startFallbackTimer();
+        frame.src = buildTargetUrl(true);
       };
+
+      window.dismissQuickEscape = function () {
+        escapeDismissed = true;
+        quickEscape.classList.remove("is-visible");
+      };
+
+      if (!navigator.onLine) {
+        statusText.textContent = "Perangkat sedang offline. Periksa koneksi internet Anda.";
+        fallbackActions.classList.add("is-visible");
+      } else {
+        startFallbackTimer();
+      }
     })();
   </script>
 </body>
