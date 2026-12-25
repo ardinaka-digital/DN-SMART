@@ -9,7 +9,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DN Smart" />
   <meta name="description" content="DN Smart — Digital Notaris Smart. Sistem Manajemen Operasional Kantor Notaris & PPAT oleh Ardinaka.Digital." />
+
+  <!-- Open Graph (tampilan rapi saat share link ke WhatsApp/Telegram) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DN Smart — Digital Notaris Smart" />
+  <meta property="og:description" content="Monitoring progres akta, dokumen, & tagihan kantor notaris secara real-time. Developed by Ardinaka.Digital." />
+  <meta property="og:url" content="https://dnsmart.ardinakadigital.my.id" />
+
   <title>DN Smart — Digital Notaris Smart | Ardinaka.Digital</title>
+
+  <!-- Favicon Logo Timbangan Emas (muncul di tab browser & bookmark) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23070D19' stroke='%23D4AF37' stroke-width='4'/%3E%3Cpath d='M32 14v32M20 50h24M16 24h32M16 24l-4 10a5 5 0 0010 0l-4-10zm32 0l-4 10a5 5 0 0010 0l-4-10z' fill='none' stroke='%23F5D061' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070D19'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23D4AF37' stroke-width='3.5'/%3E%3Cpath d='M32 16v28M22 47h20M18 25h28M18 25l-3.5 9a4.5 4.5 0 009 0L18 25zm28 0l-3.5 9a4.5 4.5 0 009 0L46 25z' fill='none' stroke='%23F5D061' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://script.google.com" crossorigin />
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
@@ -76,8 +87,8 @@
 
     .spinner-wrap {
       position: relative;
-      width: 68px;
-      height: 68px;
+      width: 72px;
+      height: 72px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -93,18 +104,20 @@
     }
 
     .spinner-dot {
-      width: 34px;
-      height: 34px;
+      width: 44px;
+      height: 44px;
       border-radius: 9999px;
-      background: linear-gradient(135deg, #F5D061 0%, #D4AF37 55%, #9A6B12 100%);
+      background: linear-gradient(135deg, #0E172A 0%, #070D19 100%);
+      border: 1.5px solid rgba(245, 208, 97, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #070D19;
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.04em;
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.45);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.4);
+    }
+
+    .spinner-dot svg {
+      width: 24px;
+      height: 24px;
     }
 
     .brand-title {
@@ -246,7 +259,11 @@
   <div id="loader-overlay" role="status" aria-live="polite">
     <div class="spinner-wrap" aria-hidden="true">
       <div class="spinner-ring"></div>
-      <div class="spinner-dot">DN</div>
+      <div class="spinner-dot">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 14v32M20 50h24M16 24h32M16 24l-4 10a5 5 0 0010 0l-4-10zm32 0l-4 10a5 5 0 0010 0l-4-10z" stroke="#F5D061" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
     </div>
     <div class="brand-title">DN SMART</div>
     <div class="brand-sub">Digital Notaris Smart</div>
